@@ -1,0 +1,43 @@
+profile:
+  starting_capital: 500
+  horizon_years: "1-3"
+  risk: aggressive
+
+watchlist:
+  - ticker: NVDA
+    buy_below: null        # set a price to alert when the stock falls to it
+    take_profit_pct: 15
+    drop_alert_pct: 5
+  - ticker: AMD
+    buy_below: null
+    take_profit_pct: 15
+    drop_alert_pct: 5
+  - ticker: MSFT
+    buy_below: null
+    take_profit_pct: 15
+    drop_alert_pct: 5
+  - ticker: SMH            # semiconductor ETF
+    buy_below: null
+    take_profit_pct: 15
+    drop_alert_pct: 5
+
+risk:
+  max_position_pct: 100     # max share of total capital in one name
+  stop_loss_pct: 15        # suggested stop below entry
+
+valuation:
+  lookback_years: 5
+  cheap_percentile: 20     # price in the bottom N% of its 5-yr range
+  stretched_percentile: 90 # price in the top N% of its 5-yr range
+  stretched_forward_pe: 45
+
+analysis:
+  enabled: true            # needs ANTHROPIC_API_KEY; falls back to plain text if unset
+  model: claude-sonnet-5-5
+
+notify:
+  channel: slack          # stdout | slack | email
+  # Slack webhook URL goes in env var INVEST_SLACK_WEBHOOK (personal workspace only)
+  # Email uses INVEST_SMTP_HOST / INVEST_SMTP_USER / INVEST_SMTP_PASS / INVEST_EMAIL_TO
+
+disclaimer: "Not financial advice. Research aid only; you decide and place all trades."

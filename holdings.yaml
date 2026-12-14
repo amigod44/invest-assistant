@@ -1,0 +1,7 @@
+cash: 500
+positions: []
+# Example:
+# positions:
+#   - ticker: NVDA
+#     shares: 1
+#     cost_basis: 120.00   # per share
